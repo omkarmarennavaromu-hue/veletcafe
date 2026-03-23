@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Velvet Brew Café</title>
+
+<style>
+/* =========================
+   DESIGN SYSTEM
+========================= */
+:root{
+  --bg:#070604;
+  --bg2:#0e0b08;
+  --card:rgba(255,255,255,0.06);
+  --stroke:rgba(255,255,255,0.12);
+  --text:#f5f1ea;
+  --muted:rgba(245,241,234,0.6);
+  --gold:#c8a15a;
+  --brown:#2a1e16;
+  --shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+
+[data-theme="light"]{
+  --bg:#f7f3ee;
+  --bg2:#ffffff;
+  --card:rgba(0,0,0,0.05);
+  --stroke:rgba(0,0,0,0.1);
+  --text:#1a1410;
+  --muted:rgba(0,0,0,0.6);
+}
+
+/* =========================
+   BASE
+========================= */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui;}
+body{
+  background:radial-gradient(circle at top, var(--bg2), var(--bg));
+  color:var(--text);
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+section{padding:120px 8vw;}
+
+/* =========================
+   LOADER
+========================= */
+#loader{
+  position:fixed;inset:0;
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:9999;
+}
+.bean{
+  width:40px;height:60px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#3b2a20,#1a120d);
+  animation:float 1.2s infinite ease-in-out;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav{
+  position:fixed;
+  top:0;left:0;width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:18px 8vw;
+  backdrop-filter:blur(20px);
+  background:rgba(0,0,0,0.2);
+  border-bottom:1px solid var(--stroke);
+  z-index:1000;
+}
+.nav-links{
+  display:flex;gap:24px;
+}
+.nav-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:14px;
+  transition:0.3s;
+}
+.nav-links a:hover{color:var(--text);}
+
+/* =========================
+   HERO
+========================= */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+}
+.hero h1{
+  font-size:72px;
+  line-height:1.05;
+  letter-spacing:-2px;
+}
+.hero p{color:var(--muted);margin-top:16px;max-width:420px;}
+
+.glow-btn{
+  margin-top:28px;
+  padding:14px 22px;
+  border-radius:999px;
+  border:1px solid var(--stroke);
+  background:var(--card);
+  color:var(--text);
+  cursor:pointer;
+  transition:0.3s;
+}
+.glow-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 30px rgba(200,161,90,0.3);
+}
+
+/* steam particles */
+.steam{
+  position:absolute;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.steam span{
+  position:absolute;
+  width:6px;height:6px;
+  background:rgba(255,255,255,0.08);
+  border-radius:50%;
+  animation:rise 8s linear infinite;
+}
+@keyframes rise{
+  0%{transform:translateY(100vh) scale(1);opacity:0}
+  50%{opacity:1}
+  100%{transform:translateY(-10vh) scale(0.5);opacity:0}
+}
+
+/* =========================
+   MENU
+========================= */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:24px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--stroke);
+  padding:24px;
+  border-radius:18px;
+  backdrop-filter:blur(20px);
+  transition:0.4s;
+  transform-style:preserve-3d;
+}
+.card:hover{
+  transform:rotateX(8deg) rotateY(-8deg) scale(1.03);
+  box-shadow:var(--shadow);
+  border-color:rgba(200,161,90,0.4);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+h2{
+  font-size:42px;
+  margin-bottom:40px;
+  letter-spacing:-1px;
+}
+.muted{color:var(--muted);}
+
+/* =========================
+   REVEAL
+========================= */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  filter:blur(10px);
+  transition:1s ease;
+}
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+  filter:blur(0);
+}
+
+/* =========================
+   TOGGLE
+========================= */
+.toggle{
+  cursor:pointer;
+  border:1px solid var(--stroke);
+  padding:8px 12px;
+  border-radius:999px;
+  background:var(--card);
+}
+
+/* =========================
+   CONTACT
+========================= */
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  background:var(--card);
+  border:1px solid var(--stroke);
+  border-radius:10px;
+  color:var(--text);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:768px){
+  .hero{flex-direction:column;justify-content:center;text-align:center;}
+  .hero h1{font-size:44px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="bean"></div>
+  <p style="margin-top:20px;color:var(--muted)">Brewing Velvet Experience...</p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div><b>Velvet Brew</b></div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <button class="toggle" onclick="toggleTheme()">Theme</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="reveal show">
+    <h1>Where Coffee<br/>Becomes Calm.</h1>
+    <p>Premium café experience in Koramangala, Bangalore. Built for focus, conversations, and slow living.</p>
+    <button class="glow-btn">Order Now</button>
+  </div>
+
+  <div class="steam" id="steam"></div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <h2 class="reveal">Signature Menu</h2>
+  <p class="muted reveal">Crafted for taste, focus, and atmosphere.</p>
+
+  <div class="grid" style="margin-top:40px">
+    <div class="card reveal">Espresso <br><span class="muted">₹120</span></div>
+    <div class="card reveal">Cold Brew Signature <br><span class="muted">₹180</span></div>
+    <div class="card reveal">Cappuccino <br><span class="muted">₹150</span></div>
+    <div class="card reveal">Matcha Latte <br><span class="muted">₹200</span></div>
+    <div class="card reveal">Croissant <br><span class="muted">₹90</span></div>
+    <div class="card reveal">Healthy Bowl <br><span class="muted">₹220</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="reveal">About Velvet Brew</h2>
+  <p class="muted reveal">
+    A space designed for clarity and calm. Not just coffee — an environment for thinking, creating, and slowing down.
+  </p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2 class="reveal">Atmosphere</h2>
+  <div class="grid">
+    <div class="card reveal">Warm Lighting</div>
+    <div class="card reveal">Minimal Interiors</div>
+    <div class="card reveal">Work Friendly</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="reveal">Contact</h2>
+  <input placeholder="Name"/>
+  <input placeholder="Email"/>
+  <textarea rows="4" placeholder="Message"></textarea>
+  <button class="glow-btn">Send</button>
+</section>
+
+<script>
+// LOADER
+window.addEventListener("load",()=>{
+  document.getElementById("loader").style.display="none";
+});
+
+// THEME
+function toggleTheme(){
+  document.body.dataset.theme =
+    document.body.dataset.theme === "light" ? "" : "light";
+}
+
+// REVEAL ON SCROLL
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add("show");
+  });
+},{threshold:0.1});
+
+document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+
+// STEAM PARTICLES
+const steam = document.getElementById("steam");
+for(let i=0;i<30;i++){
+  const s = document.createElement("span");
+  s.style.left = Math.random()*100 + "%";
+  s.style.animationDuration = (5+Math.random()*5)+"s";
+  steam.appendChild(s);
+}
+</script>
+
+</body>
+</html>
